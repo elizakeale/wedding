@@ -1221,7 +1221,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
 @media (min-width: 861px) {
   :root {
     --gutter:    3.0625rem;   /* 49px */
-    --measure:   51.1875rem;  /* 819px */
+    --measure:   45.4375rem;  /* 727px, Figma text column */
     --col-time:  17rem;       /* itinerary time column, fits 30px "4:00 PM – 10:00 PM" */
 
     --rule-drop:   1.125rem;  /* 18px: rule meets the middle of a 30px line */
