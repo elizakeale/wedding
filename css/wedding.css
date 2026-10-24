@@ -21,7 +21,7 @@
   --white:     #ffffff;
   --pink:      #d8bcc3;    /* kept: the RSVP confirmation message */
   --hover:     #ffe993;    /* every clickable thing, on hover */
-  --rule:      #ffffff;
+  --rule:      rgba(255, 255, 255, 0.55);
 
   /* ---- Spacing scale -------------------------------------------------
      Every vertical gap on the site is one of these. They are the values
@@ -1221,8 +1221,8 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
 @media (min-width: 861px) {
   :root {
     --gutter:    3.0625rem;   /* 49px */
-    --measure:   45.4375rem;  /* 727px, Figma text column */
-    --col-time:  17rem;       /* itinerary time column, fits 30px "4:00 PM – 10:00 PM" */
+    --measure:   44.9375rem;  /* 719px: text starts at 307, column ends at 1026 */
+    --col-time:  14rem;       /* itinerary time column, fits 25px "4:00 PM – 10:00 PM" */
 
     --rule-drop:   1.125rem;  /* 18px: rule meets the middle of a 30px line */
     --gap-tight:   1.3125rem; /* 21px */
@@ -1243,26 +1243,27 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
 
   /* Page title and the line under it. */
   .phase2 .section__title {
-    font-size: 4rem;           /* 64px */
-    letter-spacing: 0.2rem;    /* 3.2px */
+    font-size: 2.5rem;         /* 40px */
+    letter-spacing: 0.125rem;
     margin-bottom: 0.6875rem;
   }
   .phase2 .banner--tall + .section { padding-top: 3.5625rem; }  /* 57px: 1007 -> 1064 */
-  .phase2 .section__note { font-size: 1.5625rem; letter-spacing: 0.078125rem; }
+  .phase2 .section__note { font-size: 1.25rem; letter-spacing: 0.0625rem; }
 
-  /* Body copy, labels, times: 25px (headings/nav/forms stay 30). */
+  /* Headers/labels/times 25px, body 20px. */
   .phase2 .row__label,
   .phase2 .event__name,
   .phase2 .event__time { font-size: 1.5625rem; letter-spacing: 0.078125rem; }
   .phase2 .row__text,
   .phase2 .row__list,
   .phase2 .event__text,
-  .phase2 .form-msg { font-size: 1.5625rem; letter-spacing: 0.078125rem; }
+  .phase2 .form-msg { font-size: 1.25rem; letter-spacing: 0.0625rem; }
+  .phase2 .event__body { max-width: 45.4375rem; }
   .phase2 .row__list li { padding-left: 4.5rem; }
   .phase2 .row__list li::before { top: calc(0.78em - 0.5px); width: 3rem; }
 
   .phase2 .day,
-  .phase2 .group { font-size: 2.5rem; letter-spacing: 0.125rem; }
+  .phase2 .group { font-size: 1.5625rem; letter-spacing: 0.078125rem; }
 
   /* Form: 36px boxes, 530 x 48 fields. */
   .phase2 .field {
