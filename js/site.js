@@ -63,7 +63,7 @@
    * content is. Safari picks up the change live. */
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var TONE_HERO = '#ccb8be';   // the photo where the status bar falls
-  var TONE_PAGE = '#bcbc49';   // the olive
+  var TONE_PAGE = '#b1b10f';   // the olive
 
   function tone(heroInView) {
     if (!themeMeta) return;
