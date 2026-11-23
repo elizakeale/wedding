@@ -565,6 +565,11 @@ def write(filename, html, literal=False):
     rel = filename if literal else os.path.join(slug(filename), "index.html")
     path = os.path.join(OUT_DIR, rel)
     os.makedirs(os.path.dirname(path) or OUT_DIR, exist_ok=True)
+    # Every link to another website opens in a new tab (the site stays open
+    # behind it). Internal pages, mailto: and tel: links are left alone.
+    html = re.sub(
+        r'<a (?![^>]*\btarget=)([^>]*href="https?://[^"]*"[^>]*)>',
+        r'<a target="_blank" rel="noopener noreferrer" \1>', html)
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"  wrote {os.path.relpath(path, HERE)}")
