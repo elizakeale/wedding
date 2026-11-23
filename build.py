@@ -701,8 +701,8 @@ def rsvp_form():
           <div class="row__rule"></div>
           <div class="row__body">
             <p class="row__text">Thank you for RSVPing.</p>
-            <p class="row__text">If you need to change your RSVP, please contact Eliza &amp; Lucas at
-              <a href="mailto:{C.CONTACT['email']}">{C.CONTACT['email']}</a></p>
+            <p class="row__text">If you need to change your RSVP, please contact Eliza
+              or Lucas.</p>
           </div>
         </div>
       </div>"""
