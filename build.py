@@ -650,8 +650,8 @@ def rsvp_form():
           <div class="row__rule"></div>
           <div class="row__body">
             <p class="row__text" id="rsvp-intro">Please enter your party code (found in the email). If you&rsquo;re
-              responding for you and a guest (or your family), you&rsquo;ll be able to RSVP for your
-              entire group.</p>
+              responding for you and a guest (or your family), you&rsquo;ll RSVP for your
+              entire group here.*</p>
             <div class="code-entry">
               <input class="field code-entry__field" id="party-code" name="code" type="text"
                      autocomplete="off" aria-label="Party code" spellcheck="false" />
@@ -664,7 +664,7 @@ def rsvp_form():
         <div class="row is-hidden" id="step-guests">
           <div class="row__rule"></div>
           <div class="row__body">
-            <p class="row__text">Who from your party will be attending?</p>
+            <p class="row__text">Who from your party will be attending?*</p>
             <div class="guest-list" id="guest-list"></div>
           </div>
         </div>
@@ -674,6 +674,15 @@ def rsvp_form():
           <div class="row__body">
             <p class="row__text">What are the guests&rsquo; dietary restrictions?</p>
             <div class="diet-list" id="diet-list"></div>
+          </div>
+        </div>
+
+        <div class="row is-hidden" id="step-songs">
+          <div class="row__rule"></div>
+          <div class="row__body">
+            <p class="row__text"><label for="song-requests">Song requests?</label></p>
+            <input class="field song-field" id="song-requests" name="songs" type="text"
+                   autocomplete="off" maxlength="500" />
           </div>
         </div>
 

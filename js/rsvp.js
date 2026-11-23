@@ -1,6 +1,9 @@
 /* E & L Wedding — RSVP form.
  *
- * Three steps, revealed in order: party code, who's attending, dietary needs.
+ * Steps, revealed in order: party code, who's attending, dietary needs, song
+ * requests. Only the code and the attending question are starred; leaving every
+ * box unticked is a valid answer (nobody from the party is coming), and the
+ * dietary and song fields can be blank.
  * The last two stay hidden until a code comes back from the server, which is
  * both what the design asks for and what stops the page showing a form nobody
  * can meaningfully fill in yet.
@@ -39,6 +42,8 @@
   var codeField = document.getElementById('party-code');
   var stepGuest = document.getElementById('step-guests');
   var stepDiet  = document.getElementById('step-diet');
+  var stepSongs = document.getElementById('step-songs');
+  var songField = document.getElementById('song-requests');
   var guestList = document.getElementById('guest-list');
   var dietList  = document.getElementById('diet-list');
   var submitBtn = document.getElementById('rsvp-submit');
@@ -58,6 +63,7 @@
   function reveal(on) {
     stepGuest.classList.toggle('is-hidden', !on);
     stepDiet.classList.toggle('is-hidden', !on);
+    if (stepSongs) stepSongs.classList.toggle('is-hidden', !on);
     submitBtn.classList.toggle('is-hidden', !on);
   }
 
@@ -218,6 +224,7 @@
 
     request('rsvp', {
       code: party.code,
+      songs: songField ? songField.value.trim() : '',
       guests: party.guests.map(function (g) {
         return { id: g.id, attending: !!g.attending, dietary: g.dietary || '' };
       })

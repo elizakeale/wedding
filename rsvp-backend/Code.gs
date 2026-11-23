@@ -37,7 +37,7 @@
  * and you can see at a glance which version is actually deployed — the
  * commonest failure here is editing the script, saving, and never pushing a
  * new version, so the old code keeps serving under the same URL. */
-var SCRIPT_VERSION = 'v5 — Getting there column rename';
+var SCRIPT_VERSION = 'v6 — song requests column';
 
 var CONTACT_EMAIL = 'elizakeale@gmail.com';
 
@@ -375,7 +375,7 @@ function doGet(e) {
 
 /* ------------------------------------------------------------------- POST */
 
-/** POST { code, guests: [ { id, attending, dietary } ] } */
+/** POST { code, songs, guests: [ { id, attending, dietary } ] } */
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
@@ -444,7 +444,10 @@ function doPost(e) {
     // Lock the party. Clearing the LOCKED cell in RSVP Parties reopens it.
     var parties = sheet_(PARTIES_TAB,
       ['code', 'locked', 'submitted', 'attending', 'party size', 'note']);
-    var row = [party.code, 'YES', now, attending, party.guests.length, ''];
+    // Song requests (optional, one box per party) live in column G.
+    var songs = norm_(body.songs).slice(0, 500);
+    if (parties.getRange(1, 7).getValue() === '') parties.getRange(1, 7).setValue('song requests');
+    var row = [party.code, 'YES', now, attending, party.guests.length, '', songs];
     if (state) {
       parties.getRange(state.row, 1, 1, row.length).setValues([row]);
     } else {
