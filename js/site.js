@@ -304,3 +304,23 @@
   if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
   else if (mq.addListener) mq.addListener(onBreakpoint);
 })();
+
+/* Footer: the link block is exactly as wide as the "E & L WEDDING" wordmark
+ * above it, so ITINERARY / FAQs finish flush with the G of WEDDING. The CSS has
+ * a 449px fallback; this replaces it with the measured width once the web
+ * font has loaded (the width changes when the real font swaps in). */
+(function () {
+  var a = document.querySelector('.footer__name a');
+  var links = document.querySelector('.footer__links');
+  if (!a || !links) return;
+  function fit() {
+    var w = a.getBoundingClientRect().width;
+    var desktop = document.body.classList.contains('phase2') &&
+                  window.matchMedia('(min-width: 861px)').matches;
+    links.style.width = (desktop && w > 0) ? w + 'px' : '';
+  }
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
