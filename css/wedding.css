@@ -432,7 +432,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
      eye against the rendered font; in em so it holds at any size the meta
      line is used at. */
   position: relative;
-  top: 0.03em;
+  top: -0.005em;   /* measured with the real font: splits the difference between the caps (KANE'OHE) and the old-style numerals (date) */
 }
 
 /* ---------- Interior page wordmark ---------- */
