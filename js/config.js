@@ -20,6 +20,13 @@ window.ELW.ENDPOINT = 'https://script.google.com/macros/s/AKfycbzV_Pz9_JUaxIG6OH
  * server holds the real copy of this and this value is never checked. */
 window.ELW.FALLBACK_PASSWORD = '';   // retired: no shared password
 
+/* Itinerary links that should exist even before the cell carries a hyperlink:
+ * the phrase to look for, the words inside it to underline, and where they go.
+ * Once the sheet cell itself has the link, this is simply ignored. */
+window.ELW.LINK_FALLBACKS = [
+  { phrase: 'Book tickets here', words: 'here', url: 'https://nahoku2.com/sunset-sail-waikiki/' }
+];
+
 /* Where the gate sends people once they're in. */
 window.ELW.ENTRY_PAGE = '/';
 

@@ -35,6 +35,55 @@
     return n;
   }
 
+  /* Links. The sheet marks a link as [words](https://address) — the Apps Script
+   * writes that for any hyperlinked words in a cell, and it can be typed by
+   * hand too. Only http(s) addresses become links; everything else stays plain
+   * text, and nothing from the sheet is ever inserted as HTML. Links open in a
+   * new tab. */
+  var LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+  /* Optional stand-ins (js/config.js) for a phrase that should be a link even
+   * if the cell itself carries no hyperlink yet. */
+  function withFallbacks(text) {
+    (CFG.LINK_FALLBACKS || []).forEach(function (f) {
+      if (text.indexOf(f.phrase) === -1 || LINK.test(text)) { LINK.lastIndex = 0; return; }
+      LINK.lastIndex = 0;
+      text = text.replace(f.phrase, f.phrase.replace(f.words, '[' + f.words + '](' + f.url + ')'));
+    });
+    return text;
+  }
+
+  function fill(node, text) {
+    text = withFallbacks(text);
+    var last = 0, m;
+    LINK.lastIndex = 0;
+    while ((m = LINK.exec(text))) {
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement('a');
+      a.href = m[2];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = m[1];
+      node.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  /* A cell's own line breaks become separate paragraphs, and a closing
+   * sentence that carries a link ("Book tickets here.") goes on a line of its
+   * own so the call to action is easy to find. */
+  function paragraphs(text) {
+    var out = [];
+    withFallbacks(text).split(/\n+/).forEach(function (chunk) {
+      chunk = chunk.trim();
+      if (!chunk) return;
+      var m = chunk.match(/^(.*[.!?])\s+([^.!?]*\[[^\]]+\]\(https?:\/\/[^)\s]+\)[^.!?]*[.!?]?)$/);
+      if (m) { out.push(m[1]); out.push(m[2]); } else { out.push(chunk); }
+    });
+    return out;
+  }
+
   function render(events) {
     mount.innerHTML = '';
     if (!events.length) {
@@ -59,7 +108,11 @@
       name.appendChild(document.createTextNode((ev.optional ? ' ' : '') + ev.name));
       body.appendChild(name);
 
-      if (ev.body) body.appendChild(el('p', 'event__text', ev.body));
+      if (ev.body) paragraphs(ev.body).forEach(function (txt) {
+        var p = el('p', 'event__text');
+        fill(p, txt);
+        body.appendChild(p);
+      });
 
       /* Location, getting there and the rest each get their own line, in a
        * fixed order so every event reads the same way — and only the lines
@@ -78,7 +131,8 @@
       DETAILS.forEach(function (d) {
         var p = el('p', 'event__text');
         p.appendChild(el('span', 'k', d[0]));
-        p.appendChild(document.createTextNode(' ' + d[1]));
+        p.appendChild(document.createTextNode(' '));
+        fill(p, d[1]);
         body.appendChild(p);
       });
 

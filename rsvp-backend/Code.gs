@@ -206,8 +206,24 @@ function loadParties_() {
 function loadItinerary_(party) {
   var sh = ss_().getSheetByName(ITINERARY_TAB);
   if (!sh) return [];
-  var values = sh.getDataRange().getValues();
+  var rng = sh.getDataRange();
+  var values = rng.getValues();
+  var rich = rng.getRichTextValues();
   if (values.length < 2) return [];
+
+  // Hyperlinked words in a cell come through as [words](https://address), which
+  // the page turns into a real link. Plain cells are returned as typed.
+  function cell_(r, c) {
+    if (c < 0) return '';
+    var rt = rich[r][c];
+    var runs = rt ? rt.getRuns() : [];
+    var hasLink = runs.some(function (run) { return !!run.getLinkUrl(); });
+    if (!hasLink) return norm_(values[r][c]);
+    return norm_(runs.map(function (run) {
+      var url = run.getLinkUrl();
+      return url ? '[' + run.getText() + '](' + url + ')' : run.getText();
+    }).join(''));
+  }
 
   var head = values[0].map(key_);
   function col(n) { return head.indexOf(n); }
@@ -243,12 +259,12 @@ function loadItinerary_(party) {
       time:     cTime >= 0 ? timeText_(values[r][cTime]) : '',
       name:     name,
       optional: cOpt  >= 0 ? key_(values[r][cOpt]) === 'yes' : false,
-      body:     cBody >= 0 ? norm_(values[r][cBody]) : '',
-      location: cLoc  >= 0 ? norm_(values[r][cLoc])  : '',
-      parking:  cPark >= 0 ? norm_(values[r][cPark]) : '',
-      transportation: cTrans  >= 0 ? norm_(values[r][cTrans])  : '',
-      directions:     cDir    >= 0 ? norm_(values[r][cDir])    : '',
-      attire:         cAttire >= 0 ? norm_(values[r][cAttire]) : ''
+      body:     cell_(r, cBody),
+      location: cell_(r, cLoc),
+      parking:  cell_(r, cPark),
+      transportation: cell_(r, cTrans),
+      directions:     cell_(r, cDir),
+      attire:         cell_(r, cAttire)
     });
   }
   return out;
