@@ -323,4 +323,7 @@
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  // Zoom, font swaps and any layout shift resize the wordmark without a window
+  // resize event; watch the wordmark itself.
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(a);
 })();
