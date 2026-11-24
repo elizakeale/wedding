@@ -415,7 +415,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   text-transform: uppercase;
 }
 
-.meta__date { position: relative; top: -0.09em; }  /* old-style numerals sit low against the caps */
+.meta__date { position: relative; top: -0.145em; }  /* old-style numerals sit low against the caps */
 
 .meta__rule {
   display: inline-block;
@@ -432,7 +432,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
      eye against the rendered font; in em so it holds at any size the meta
      line is used at. */
   position: relative;
-  top: -0.005em;   /* measured with the real font: splits the difference between the caps (KANE'OHE) and the old-style numerals (date) */
+  top: -0.02em;    /* measured with the real font: centred on the caps of the place name */
 }
 
 /* ---------- Interior page wordmark ---------- */
