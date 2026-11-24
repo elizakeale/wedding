@@ -415,7 +415,14 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   text-transform: uppercase;
 }
 
-.meta__date { position: relative; top: -0.145em; }  /* old-style numerals sit low against the caps */
+/* ALIGNMENT RULE (date / rule / place): the three are centred on the CAPS of the
+   place name. The date's old-style numerals sit low, so it is lifted 0.145em; the
+   rule is centred on the caps with a -0.02em nudge. Both offsets are in EM, never
+   px, so they scale with the meta line's font-size at every width and in the
+   hero, settled bar, footer and mobile. Verified with the real Cormorant font
+   within 1px from 402px to 2560px wide. If the meta font-size changes, change
+   nothing here; if the font changes, re-measure. */
+.meta__date { position: relative; top: -0.145em; }
 
 .meta__rule {
   display: inline-block;
