@@ -128,7 +128,7 @@
     if (!coming.length) {
       var note = document.createElement('p');
       note.className = 'row__text diet__empty';
-      note.textContent = 'Tick who’s coming above and we’ll ask about their dietary needs here.';
+      note.textContent = 'Requires answer to above.';
       dietList.appendChild(note);
       return;
     }
