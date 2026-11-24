@@ -825,14 +825,13 @@ RSVP_DEMO_JS = """/* Fake RSVP backend — LOCAL PREVIEW ONLY.
     var key = String((payload && payload.code) || '').trim().toLowerCase();
 
     if (kind === 'auth') {
-      if (key === 'rockpiles') return wait(300, { ok: true, kind: 'master' });
       var known = PARTIES[key];
       return wait(300, known ? { ok: true, kind: 'party', code: known.code }
                              : { ok: false });
     }
 
     if (kind === 'itinerary') {
-      var mine = key && key !== 'rockpiles' ? (INVITES[key] || []) : null;
+      var mine = INVITES[key] || [];
       var visible = EVENTS.filter(function (ev) {
         if (!ev.audience) return true;            // everyone
         if (mine === null) return true;           // shared password sees all

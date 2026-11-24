@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const CORRECT_PASSWORD = 'rockpiles';
+  const CORRECT_PASSWORD = '';   // retired (legacy file, unused)
   const SESSION_KEY = 'el_wedding_auth';
 
   const pagePassword = document.getElementById('page-password');

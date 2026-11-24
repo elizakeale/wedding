@@ -37,7 +37,7 @@
  * and you can see at a glance which version is actually deployed — the
  * commonest failure here is editing the script, saving, and never pushing a
  * new version, so the old code keeps serving under the same URL. */
-var SCRIPT_VERSION = 'v6 — song requests column';
+var SCRIPT_VERSION = 'v7 — shared password retired';
 
 var CONTACT_EMAIL = 'elizakeale@gmail.com';
 
@@ -46,10 +46,12 @@ var MSG_LOCKED    = 'This party has already RSVP\u2019d, please message Eliza & 
                   + CONTACT_EMAIL + ' to change your response.';
 var MSG_NOT_FOUND = 'This code is not valid, please check spelling and use all caps.';
 
-// The shared password. Works alongside party codes so you can let in a
-// plus-one, a vendor, or one of the parties whose leader has no email.
-// Someone who enters with this sees the full itinerary, not a filtered one.
-var MASTER_PASSWORD = 'rockpiles';
+// The shared password is RETIRED for phase 2: it used to show the whole,
+// unfiltered itinerary, and 'rockpiles' is now a public hotel/rental-car
+// discount code, so it must never open anything. Leave this empty. (If you ever
+// need a back door again, set a NEW word that appears nowhere on the site.)
+var MASTER_PASSWORD = '';
+function isMaster_(code) { return !!MASTER_PASSWORD && key_(code) === key_(MASTER_PASSWORD); }
 
 /* A code you can use over and over while testing.
  *
@@ -309,7 +311,7 @@ function doGet(e) {
        it is — never the code list, and never anything about other parties. */
     if (action === 'auth') {
       if (!code) return json_({ ok: false });
-      if (key_(code) === key_(MASTER_PASSWORD)) {
+      if (isMaster_(code)) {
         return json_({ ok: true, kind: 'master' });
       }
       if (isTest_(code)) return json_({ ok: true, kind: 'party', code: TEST_CODE });
@@ -320,9 +322,13 @@ function doGet(e) {
 
     /* The itinerary, filtered to this party before it leaves the server. */
     if (action === 'itinerary') {
+      // No code, or a code that isn't a party, gets NOTHING: a blank code used
+      // to mean "everything", which is how a stray password could show every
+      // event. Only a real party (filtered), the test code or the optional
+      // master (everything) get an itinerary.
       var forParty = null;
-      if (code && key_(code) !== key_(MASTER_PASSWORD) && !isTest_(code)) {
-        forParty = loadParties_()[key_(code)] || null;
+      if (!isMaster_(code) && !isTest_(code)) {
+        forParty = code ? (loadParties_()[key_(code)] || null) : null;
         if (!forParty) return json_({ ok: false, error: MSG_NOT_FOUND });
       }
       return json_({ ok: true, events: loadItinerary_(forParty) });

@@ -18,7 +18,7 @@ window.ELW.ENDPOINT = 'https://script.google.com/macros/s/AKfycbzV_Pz9_JUaxIG6OH
  *
  * Only used for the no-ENDPOINT fallback; once the script is deployed the
  * server holds the real copy of this and this value is never checked. */
-window.ELW.FALLBACK_PASSWORD = 'rockpiles';
+window.ELW.FALLBACK_PASSWORD = '';   // retired: no shared password
 
 /* Where the gate sends people once they're in. */
 window.ELW.ENTRY_PAGE = '/';

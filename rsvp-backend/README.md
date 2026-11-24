@@ -71,10 +71,11 @@ password**. Both let you in; the difference is what you see afterwards:
 
 - **A party code** is remembered for the tab. The RSVP page stops asking for
   it, and the itinerary shows only that party's events.
-- **The shared password** (`rockpiles`, set as `MASTER_PASSWORD` in `Code.gs`)
-  works for anyone. They see the whole itinerary and still type a code on the
-  RSVP page. Keep it: it's how you let in a plus-one, a vendor, or one of the
-  17 parties whose leader has no email address yet.
+- **The shared password is retired.** `MASTER_PASSWORD` in `Code.gs` is empty,
+  so nothing but a real party code (or your test code) opens the site, and a
+  request with no valid code gets no itinerary at all. To let in a plus-one,
+  a vendor, or a party whose leader has no email, add them to the Guest List
+  with a Group ID instead.
 
 The 72 codes are never sent to the browser. The gate asks the script whether
 a typed value is good and gets back yes or no — nothing else.
@@ -129,7 +130,7 @@ sitting in the HTML.
 6. Check the itinerary as `TESTME` — with no Yes in Friend Only Events, the
    beach day, sunset surf and sunset cruise should all be missing. Add a Yes
    and reload; all three should appear.
-7. Enter `rockpiles` at the gate instead and confirm you see everything.
+7. Enter `rockpiles` at the gate and confirm it is REJECTED.
 8. Delete the fake row when you're done.
 
 ## What the three tabs are for
