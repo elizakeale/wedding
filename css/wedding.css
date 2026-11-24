@@ -632,7 +632,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   gap: 1.25rem;
   border-bottom: 0;
 }
-.visit .arrow { width: 2.375rem; height: var(--line); background: currentColor; position: relative; }
+.visit .arrow { width: 2.375rem; height: 1px; background: currentColor; position: relative; }
 .visit .arrow::after {
   content: '';
   position: absolute;
@@ -640,8 +640,8 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   top: calc(-0.25rem + 0.5px);
   width: 0.5rem;
   height: 0.5rem;
-  border-top: var(--line) solid currentColor;
-  border-right: var(--line) solid currentColor;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
   transform: rotate(45deg);
 }
 
@@ -779,7 +779,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
 }
 
 .code-entry__go:hover { color: var(--hover); }
-.code-entry__go .arrow { width: 2.375rem; height: var(--line); background: currentColor; position: relative; }
+.code-entry__go .arrow { width: 2.375rem; height: 1px; background: currentColor; position: relative; }
 .code-entry__go .arrow::after {
   content: '';
   position: absolute;
@@ -787,8 +787,8 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   top: 50%;
   width: 0.5rem;
   height: 0.5rem;
-  border-top: var(--line) solid currentColor;
-  border-right: var(--line) solid currentColor;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -827,7 +827,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
 
 .submit:hover:not(:disabled) { color: var(--hover); }
 .submit:disabled { opacity: 0.45; cursor: default; }
-.submit .arrow { width: 2.375rem; height: var(--line); background: currentColor; position: relative; }
+.submit .arrow { width: 2.375rem; height: 1px; background: currentColor; position: relative; }
 .submit .arrow::after {
   content: '';
   position: absolute;
@@ -835,8 +835,8 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   top: calc(-0.25rem + 0.5px);
   width: 0.5rem;
   height: 0.5rem;
-  border-top: var(--line) solid currentColor;
-  border-right: var(--line) solid currentColor;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
   transform: rotate(45deg);
 }
 

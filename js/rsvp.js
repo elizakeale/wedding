@@ -179,7 +179,10 @@
         renderParty();
         reveal(true);
         say('');
+        // Code accepted: the whole code row (rule, question, field) goes, so the
+        // next question is the first thing on the page.
         if (intro) intro.classList.add('is-hidden');
+        if (codeRow) codeRow.classList.add('is-hidden');
         stepGuest.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       })
       .catch(function () {
