@@ -198,15 +198,14 @@
   codeField.addEventListener('blur', function () { if (!party) lookup(); });
   if (goBtn) goBtn.addEventListener('click', lookup);
 
-  /* Codes are printed in caps, so the field types in caps. CSS uppercases what
-   * you see; this uppercases the actual value, which matters because otherwise
-   * the two disagree — you'd see BAILEY and send bailey. Caret position is
+  /* Codes are shown and typed in lower case. CSS lowercases what you see; this
+   * lowercases the actual value, so the two always agree. Caret position is
    * preserved so typing into the middle of a code doesn't jump to the end.
-   * (The lookup itself is case-insensitive; this is about matching the card
-   * in someone's hand.) */
+   * (The lookup itself is case-insensitive, so a code printed in caps still
+   * works however someone types it.) */
   codeField.addEventListener('input', function () {
     var start = codeField.selectionStart, end = codeField.selectionEnd;
-    var up = codeField.value.toUpperCase();
+    var up = codeField.value.toLowerCase();
     if (up !== codeField.value) {
       codeField.value = up;
       try { codeField.setSelectionRange(start, end); } catch (ignored) {}

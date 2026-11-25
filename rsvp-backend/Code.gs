@@ -44,7 +44,7 @@ var CONTACT_EMAIL = 'elizakeale@gmail.com';
 // Guest-facing copy, kept together so it reads as one voice.
 var MSG_LOCKED    = 'This party has already RSVP\u2019d, please message Eliza & Lucas at '
                   + CONTACT_EMAIL + ' to change your response.';
-var MSG_NOT_FOUND = 'This code is not valid, please check spelling and use all caps.';
+var MSG_NOT_FOUND = 'This code is not valid, please check spelling.';
 
 // The shared password is RETIRED for phase 2: it used to show the whole,
 // unfiltered itinerary, and 'rockpiles' is now a public hotel/rental-car

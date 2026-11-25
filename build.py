@@ -176,7 +176,7 @@ GATE_STYLE = """
                   align-items:center; width:clamp(200px, 22%, 329px); }
     #gate .photo { width:100%; aspect-ratio:329/215; object-fit:cover; display:block; }
     #gate .pw-input {
-      display:block; width:100%; height:40px;
+      display:block; width:100%; height:40px; text-transform:lowercase;
       background:#ffe993; border:none; outline:none;
       font-family:'Cormorant Upright',serif; font-weight:300;
       font-size:15px; letter-spacing:1px; color:#7f214d; text-align:center;
@@ -849,7 +849,7 @@ RSVP_DEMO_JS = """/* Fake RSVP backend — LOCAL PREVIEW ONLY.
       var p = PARTIES[key];
       if (!p) {
         return wait(350, { ok: false,
-          error: 'This code is not valid, please check spelling and use all caps.' });
+          error: 'This code is not valid, please check spelling.' });
       }
       return wait(350, { ok: true, party: {
         code: p.code,

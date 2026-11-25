@@ -766,7 +766,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { top: 50%; transform: rotate(-45deg
   margin-top: 0;
   width: 100%;
   padding-right: 4.5rem;
-  text-transform: uppercase;   /* js/rsvp.js uppercases the value to match */
+  text-transform: lowercase;   /* js/rsvp.js lowercases the value to match */
 }
 
 /* The arrow sits inside the field's right edge. It's a real button so it can
